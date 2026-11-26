@@ -2,7 +2,7 @@
 
 **Yiyan Zhang** · November 26, 2026
 
-[English paper (PDF)](main.pdf) · [中文论文（PDF）](main-zh.pdf) · [Theorem-to-Lean index](FORMALIZATION.md) · [Version 1.0.0](https://github.com/Wenxin666-code/weight-one-conflict-matchings/releases/tag/v1.0.0)
+[English paper (PDF)](main.pdf) · [中文论文（PDF）](main-zh.pdf) · [Theorem-to-Lean index](FORMALIZATION.md) · [Version 1.0.1](https://github.com/Wenxin666-code/standard-2-2-conjecture-conflict-matchings/releases/tag/v1.0.1)
 
 Give each edge of a finite simple graph a colour (red or blue) and a weight (1 or 2). An edge is a *conflict* when its ends have equal sums in its own colour.
 
