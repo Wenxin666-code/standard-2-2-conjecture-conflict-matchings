@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript when referring to its results."
+type: software
+title: "Lean proofs for Weight-one conflict matchings and recolouring in the Standard (2,2)-Conjecture"
+authors:
+  - family-names: Zhang
+    given-names: Yiyan
+version: 1.0.0
+date-released: "2026-11-26"
+repository-code: "https://github.com/Wenxin666-code/weight-one-conflict-matchings"
+preferred-citation:
+  type: unpublished
+  title: "Weight-one conflict matchings and recolouring in the Standard (2,2)-Conjecture"
+  authors:
+    - family-names: Zhang
+      given-names: Yiyan
+  year: 2026
+  url: "https://github.com/Wenxin666-code/weight-one-conflict-matchings/releases/tag/v1.0.0"

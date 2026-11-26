@@ -1,0 +1,325 @@
+\section{A proper blue subgraph and a red conflict matching}\label{sec:red-matching}
+
+For zero offsets, the tree-weighting result below follows from
+Khatirinejad et al.~\cite[Corollary~2.7]{knnss} and is also covered by
+Madarasi's classification of tree weightings \cite{madarasi}. We allow an
+independent offset at each vertex on one side. In the proof of
+Theorem~\ref{thm:red-matching}, these offsets record weights already assigned
+to edges incident with the tree.
+
+\begin{lemma}\label{lem:tree-load}
+Let $T$ be a finite tree with bipartition $(X,Y)$, and let
+$p:V(T)\to\mathbb Z_{\ge0}$ vanish on $Y$. If $|V(T)|\ge3$, then $T$ has
+an edge weighting $w:E(T)\to\{1,2\}$ such that the sums
+\[
+ p(v)+\sum_{e\ni v}w(e)
+\]
+are distinct at the ends of every edge. If $T$ consists of a single edge
+$xy$ with $x\in X$, such a weighting exists if and only if $p(x)>0$.
+\end{lemma}
+
+\begin{proof}
+On a single edge the difference between the two sums is $p(x)$. Now suppose
+that $T$ has at least three vertices and root it at a vertex of $X$. For each
+non-root $x\in X$ we construct a constant $\kappa_x\ge0$ with the following
+property. For either weight $a\in\{1,2\}$ on the parent edge, the subtree at
+$x$ can be weighted properly with sum $\kappa_x+a$ at $x$. This sum includes
+the parent edge; comparison with the parent is deferred. For a leaf
+$x\in X$, take $\kappa_x=p(x)$.
+
+Consider $y\in Y$ with $k$ children whose constants
+$\kappa_1,\ldots,\kappa_k$ are already known. Write $n_t$ for the
+multiplicity of $t$ among them. If the parent edge has weight $b$ and
+exactly $j$ child edges have weight $2$, the sum at $y$ is $s=b+k+j$.
+A child with constant $s-1$ must receive weight $2$ on its edge to $y$;
+a child with constant $s-2$ must receive weight $1$. Every other child
+allows either weight. Thus $(b,j)$ is feasible precisely when
+\begin{equation}
+ n_{s-1}\le j,\qquad n_{s-2}\le k-j. \tag{$*$}\label{eq:state}
+\end{equation}
+After these edge weights are chosen, the inductive property supplies
+weightings in the disjoint subtrees.
+
+Suppose $k\ge3$. Among the $2k+2$ possible pairs $(b,j)$, a positive
+multiplicity $n_{k+i}=n$ can rule out only the pairs in the table, with
+rows restricted to $0\le j\le k$.
+\[
+\begin{array}{cccl}
+\toprule
+ b&j&\text{failed inequality}&\text{threshold for }n\\
+\midrule
+ 1&i   &n_{s-1}>j   &n\ge i+1\\
+ 2&i-1 &n_{s-1}>j   &n\ge i\\
+ 1&i+1 &n_{s-2}>k-j &n\ge k-i\\
+ 2&i   &n_{s-2}>k-j &n\ge k-i+1\\
+\bottomrule
+\end{array}
+\]
+This multiplicity rules out fewer than $2n$ pairs. For $n\ge3$ there are
+at most four. For $n=2$, all four would require both $i+1\le2$ and
+$k-i+1\le2$, contradicting $k\ge3$. For $n=1$, the four rows can apply
+only at $i=0,1,k-1,k$, respectively, and these indices are distinct.
+Summing over the positive multiplicities rules out at most $2k-1$ pairs.
+At least three survive. Two therefore have the same parent weight $b$ and
+give distinct sums $s$.
+
+For $k=1$, choose $b\ne\kappa_1$. Both child-edge weights then work and
+give distinct sums. For $k=2$, condition~\eqref{eq:state} gives
+\[
+\begin{array}{cccc}
+\toprule
+ &j=0&j=1&j=2\\
+\midrule
+ b=1& n_2=0 & n_3\le1,\ n_2\le1 & n_3=0\\
+ b=2& n_3=0 & n_4\le1,\ n_3\le1 & n_4=0\\
+\bottomrule
+\end{array}
+\]
+If $n_3=1$, both middle entries are feasible and at least one of $n_2,n_4$
+vanishes, so some row has two feasible entries. If $n_3=0$, the last entry
+of the first row and the first entry of the second row are feasible. For
+these to be the only feasible entries would require both $n_2=2$ and $n_4=2$.
+The sole exception is $n_3=2$, when the pairs $(b,s)=(1,3)$ and $(2,6)$
+are feasible. Thus every non-leaf $y$ either offers two sums for one fixed
+parent-edge weight or admits these two exceptional pairs.
+
+Return to a non-root $x\in X$. For each child that offers two sums at a
+fixed parent-edge weight, fix that weight now. Once the sum at $x$ is known,
+choose a different sum for the child. Give every edge to a leaf in $Y$
+weight $1$. The parent edge of $x$ ensures that the sum at $x$ exceeds
+the sum at any such leaf. Let $q$ be the number of exceptional children.
+If $q=0$, all child-edge weights have been fixed. Otherwise, initially give
+each of the $q$ edges weight $1$ and put
+\[
+ \kappa=p(x)+\sum_{e\text{ to a child of }x}w(e)\ge q.
+\]
+If $\kappa\notin\{1,2\}$, then $\kappa+a\ne3$ for $a=1,2$. If
+$\kappa\in\{1,2\}$ and $q=1$, raise that child edge to weight $2$.
+The new value of $\kappa$ is $2$ or $3$, so $\kappa+a$ avoids the child's
+sum $6$. The remaining case has $q=2$ and $\kappa=2$. Give one edge
+weight $1$ and the other weight $2$. The two possible sums at $x$ are now
+$4$ and $5$, both distinct from $3$ and $6$. In every case the same final
+$\kappa_x$ works for both parent-edge weights.
+
+At the root, handle the children offering two sums and the leaf children
+as before. If a leaf in $Y$ is a child of the root, the root has another
+child since $|V(T)|\ge3$. Its sum therefore exceeds the leaf sum. If
+$q\ge1$, initially give all exceptional child edges weight $1$. This works
+unless the root sum is $3$. Raising all $q$ edges then gives root sum $3+q$
+and child sums $6$, which works unless $q=3$. In that case raise just one
+edge. The root sum becomes $4$, distinct from both child sums. The chosen
+subtree weightings now give the required weighting of $T$.
+\end{proof}
+
+\begin{lemma}\label{lem:active-blue}
+Let $B$ be a simple bipartite graph with bipartition $(A,U)$, and let $F$
+be a set of available edges between distinct vertices of $A$. Suppose that
+each $u\in U$ has a neighbour in $B$ incident with an edge of $F$. Then some
+$F'\subseteq F$ makes $B+F'$ admit a $\{1,2\}$-edge weighting in which
+adjacent vertices have distinct sums.
+\end{lemma}
+
+\begin{proof}
+As in \cite{bbv}, we use the classification of bipartite graphs by their
+edge weightings. Call a component \emph{bad} if it has no proper
+$\{1,2\}$-edge weighting. Form an auxiliary graph whose vertices are the
+components of $B$, including isolated vertices. Join two components whenever
+an edge of $F$ runs between them. In each nontrivial connected component
+of the auxiliary graph containing a bad component of $B$, choose a spanning
+tree and add one corresponding edge of $F$ for each tree edge. By interchanging
+the sides of successive components along the tree, the merged graph is
+bipartite. It has at least two edges, and each added edge is a bridge.
+By Thomassen, Wu and Zhang \cite[Theorem~5.1]{twz}, every connected bad
+bipartite graph is a single edge or a nontrivial odd multi-cactus. The latter
+has no bridge. Hence every merged graph has a proper weighting.
+
+Each remaining bad component $C$ is isolated in the auxiliary graph. If $C$
+were a single edge, its end in $A$ would be incident with an edge of $F$
+leaving $C$, by the hypothesis at its end in $U$. Hence $C$ is a nontrivial
+odd multi-cactus. Such a simple graph is built by gluing cycles of length
+$2$ modulo $4$ along edges. It is $2$-connected, each side has odd size,
+and it has four consecutive vertices of degree two \cite{twz,bbv}. Of the
+middle two vertices choose $w\in U$. Both of its neighbours have degree two,
+and some neighbour $h$ is incident with an edge $ht\in F$. Since $C$ is
+isolated in the auxiliary graph, $t$ lies in $C$, on the same side as $h$.
+
+Let $v$ be the other neighbour of $h$ in $C$. In $C+ht$ give $hw,hv,ht$
+weight $2$. The sum at $h$ is $6$ and the sum at $w$ is at most $4$.
+If $d_C(v)=3$, give the other two edges at $v$ weight $1$, yielding sum
+$4$ at $v$. Otherwise give all other edges at $v$ weight $2$, yielding
+sum $2d_C(v)\ne6$.
+
+Prescribe odd sums on the side of $h$ and even sums on the other side,
+and change the target at $h$ to even. The sums already fixed at $h$ and
+$v$ meet their targets. The number of odd targets is even. Since $C-v$
+is connected and $h$ is a leaf in it, the graph $C-\{h,v\}$ of adjustable
+edges is connected. Initially give each adjustable edge weight $1$. The
+number of vertices with the wrong parity is even, since every edge contributes
+twice its weight to the total sum. Work from the leaves to the root of a
+spanning tree of $C-\{h,v\}$, raising a tree edge to weight $2$ exactly
+when its child still has the wrong parity. All targets are then met, including
+that at the root. Parity distinguishes the ends of $ht$ and of each original
+edge avoiding $h$. The sums on $hw$ and $hv$ were distinguished above.
+Adding the chosen chord in each remaining bad component finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:red-matching}]
+Choose a maximum independent set $X$ of $G$. Within $V(G)\setminus X$
+choose an inclusion-maximal set $Y$ such that $Y$ is independent and the
+graph $G[X,Y]$ of edges between the two sets is a forest. Such a set can
+be obtained by extending the empty set one vertex at a time. Put
+$U=V(G)\setminus(X\cup Y)$. Call a vertex of $X\cup Y$ \emph{active} if
+it is incident with an edge of $G[X,Y]$. Every vertex of $Y$ is active
+by maximality of $X$. If $u\in U$ has no neighbour in $Y$, adjoining it
+to $Y$ preserves independence and must therefore create a cycle in the
+forest. Deleting $u$ from this cycle leaves a path in $G[X,Y]$ between
+two distinct neighbours of $u$ in $X$. Thus $u$ has at least two active
+neighbours in $X$.
+
+Take a proper total weighting $\tau$ of the vertices and edges of $G[U]$
+with weights in $\{1,2\}$ \cite{dq}. Retain its edge weights and set
+\[
+ q(u)=\tau(u)-1,\qquad
+ h(u)=q(u)+\sum_{\substack{e\in E(G[U])\\e\ni u}}\tau(e).
+\]
+This subtracts one from every vertex total, so $h$ still distinguishes
+adjacent vertices in $G[U]$. Each level set $L$ of $h$ is independent.
+For $S\subseteq L$, let $N_X(S)$ be its neighbourhood in $X$. If
+$|N_X(S)|<|S|$, replacing $N_X(S)$ in $X$ by $S$ would enlarge $X$.
+Hall's theorem therefore assigns each $u\in L$ a distinct neighbour in $X$.
+Doing this independently on every level gives a neighbour $x(u)\in X$ for
+each $u\in U$. At each $x\in X$, the vertices assigned to $x$ have pairwise
+distinct $h$-values.
+
+Initially colour red every edge in $G[U]$, every edge in $G[X,Y]$, and the
+edge $ux(u)$ whenever $q(u)=1$. Colour all other edges blue. Each $u\in U$
+retains a blue edge to an active neighbour. If it has a neighbour in $Y$,
+that neighbour suffices. Otherwise $u$ has at least two active neighbours
+in $X$, and at most one of those edges was coloured red. Apply
+Lemma~\ref{lem:active-blue} to the blue graph with sides $A=X\cup Y$ and
+$U$, taking $F=E(G[X,Y])$. Move the selected edges of $F$ to blue and give
+the resulting blue graph a proper weighting.
+
+Give each red edge in $G[U]$ its original weight $\tau(e)$ and each red
+attachment edge $ux(u)$ weight $1$. The red sum at $u$ is exactly $h(u)$,
+so all red edges of $G[U]$ distinguish their ends. Each $u$ has at most
+one red attachment edge. At a vertex $x\in X$, the distinct $h$-values of
+the attached vertices imply that at most one can equal the final red sum
+at $x$. Conflicts on attachment edges thus form a matching.
+
+The red edges still to be weighted form a forest $D\subseteq G[X,Y]$.
+At $x\in X$ let $p(x)$ be the sum of the weights of its red attachment
+edges, and put $p(y)=0$ for $y\in Y$. Apply Lemma~\ref{lem:tree-load} to
+each component of $D$ with at least three vertices. Its edges distinguish
+their ends after the offsets are included. A one-edge component $xy$ can
+give a conflict only when $p(x)=0$. In that case neither endpoint has a red
+attachment, so $xy$ is a component of the entire red graph. Give every such
+edge weight $1$. This preserves all other red sums and all blue sums. These
+isolated conflicts and the attachment conflicts together give the required
+matching of weight-one edges.
+\end{proof}
+
+\subsection{Confining the remaining conflicts to the internal graph}
+For this construction, retain one red attachment for \emph{every} $u\in U$.
+In the proof above, take $q(u)=\tau(u)$, colour $ux(u)$ red and give it
+weight $q(u)$. The same active-neighbour argument and
+Lemma~\ref{lem:active-blue} still give a proper blue weighting. Fix this
+edge partition and the blue weights. Let $D$ be the remaining red forest
+between $X$ and $Y$, and add all the attachment edges to $D$ to form $T$.
+Each added vertex $u$ is a new leaf, so $T$ is a forest with bipartition
+$(X,Y\cup U)$. We may now choose the red weights afresh.
+
+\begin{proposition}\label{prop:interior-gap}
+Fix any weighting $a:E(H)\to\{1,2\}$ of the internal red graph $H=G[U]$,
+and write $b(u)=\sum_{e\in E(H),\,e\ni u}a(e)$. The edges of $T$ can be
+weighted so that every conflict on an edge of $T$ lies in a one-edge
+component of the entire red graph. If the red graph has no one-edge
+component and $|b(u)-b(v)|\ge2$ on every edge $uv$ of $H$, the resulting
+labelling is a standard $(2,2)$-labelling.
+\end{proposition}
+
+\begin{proof}
+Give each $u\in U$ the offset $b(u)$ in $T$ and give every other vertex
+offset zero. All nonzero offsets lie in $Y\cup U$, so
+Lemma~\ref{lem:tree-load} applies component by component. A conflict in
+$T$ can survive only on a one-edge component with both offsets zero.
+All internal weights are positive, so no edge of $H$ meets such a component.
+It is consequently a one-edge component of the entire red graph. On each
+edge $uv$ of $H$, the difference between the final red sums is
+\[
+ b(u)-b(v)+w(ux(u))-w(vx(v)).
+\]
+The last two terms differ by at most one, proving the second assertion.
+\end{proof}
+
+For example, if adjacent vertices of $H$ have distinct degrees in $H$,
+giving all its edges weight $2$ achieves the required gap. Under this uniform
+weighting, adjacent vertices of equal internal degree need different weights
+on their attachment edges. Those choices must also be compatible with the
+sums at the attachment vertices in the same tree.
+
+\subsection{Recolouring the conflict matching}
+Fix any labelling satisfying Theorem~\ref{thm:red-matching}. Let $M$ be its
+set of red conflicts, let $T=V(M)$ denote the set of their endpoints, and
+write $R(v),B(v)$ for the original sums. For $v\in T$, denote its unique
+incident edge of $M$ by $m(v)$. We allow changes of colour or weight only
+on edges of $M$.
+
+Construct a directed graph $J$ with vertex set $M$, and two sets
+$F_1,F_2\subseteq M$, initially empty. Process the original blue edges $uv$
+as follows.
+\begin{itemize}
+\item If just one end belongs to $T$, call it $u$. If $B(v)-B(u)=1$, put
+$m(u)$ in $F_2$. If $B(v)-B(u)=2$, put $m(u)$ in $F_1$.
+\item If both ends belong to $T$, call the end with smaller blue sum $u$.
+If $B(v)=B(u)+1$, add the arc $m(u)\to m(v)$ to $J$.
+\end{itemize}
+All other cases leave $J,F_1,F_2$ unchanged. Define
+$R'(v)=R(v)-\ind_{\{v\in T\}}$. Reachability includes paths of length zero.
+
+\begin{proposition}\label{prop:flip-criterion}
+There is a standard $(2,2)$-labelling agreeing with the given labelling on
+$E(G)\setminus M$ if and only if all three conditions hold:
+\begin{enumerate}
+\item $R'(u)\ne R'(v)$ for every original red edge $uv\notin M$.
+\item $B(u)\ne B(v)$ for every $uv\in M$.
+\item No vertex of $F_1$ is reachable in $J$ from a vertex of $F_2$.
+\end{enumerate}
+When the conditions hold, recolour every edge of $M$ blue. Give weight $2$
+to the edges reachable from $F_2$ and weight $1$ to the other edges of $M$.
+\end{proposition}
+
+\begin{proof}
+If an edge $uv\in M$ stays red, any change in its weight contributes equally
+to both red sums. No other modifiable edge meets either endpoint, so their
+red sums remain equal. Hence every edge of $M$ must move to blue. Each
+originally had weight $1$, making $R'$ the red sums after the move. This
+gives the first condition. On a moved edge $e=uv$, each blue sum increases
+by the same new weight $t_e\in\{1,2\}$. Thus the second condition is
+exactly what distinguishes the ends of these new blue edges.
+
+Consider an original blue edge $uv$. If neither end belongs to $T$, its
+end sums are unchanged. If only $u\in T$, the requirement is
+$t_{m(u)}\ne B(v)-B(u)$, giving precisely the two forced sets above. If
+both ends belong to $T$, their original blue sums are distinct. A gap of at
+least two survives because the two increments differ by at most one. For
+a gap of one, with $B(u)<B(v)$, a conflict occurs exactly when
+$t_{m(u)}=2$ and $t_{m(v)}=1$. Thus each arc requires
+$t_{m(u)}\le t_{m(v)}$.
+
+The edges of $M$ assigned weight $2$ must therefore contain $F_2$, be
+closed under outgoing arcs and be disjoint from $F_1$. The smallest set
+containing $F_2$ and closed under outgoing arcs is its reachable set.
+It is disjoint from $F_1$ precisely under the third condition. This also
+proves that the stated weights satisfy every edge constraint.
+\end{proof}
+
+Given adjacency lists and the initial labelling, the sums, the graph $J$
+and a search from all vertices of $F_2$ take $O(|V(G)|+|E(G)|)$ time in
+total. The second condition has a further interpretation. All original blue
+edges are already distinguished by blue sums, and $M$ consists of exactly
+the red edges whose ends have equal red sums. Hence the second condition
+holds precisely when this same labelling satisfies the weak $(2,2)$
+condition: the ends of every edge are distinguished by at least one colour.
+A weak labelling obtained from a different construction does not settle
+this condition for the fixed labelling.

@@ -1,0 +1,115 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amssymb,booktabs}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Weight-one conflict matchings and recolouring in the Standard (2,2)-Conjecture},
+  pdfauthor={Yiyan Zhang},pdfsubject={Graph theory research manuscript},pdflang={en}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ind}{\mathbf{1}}
+\raggedbottom
+
+\title[Weight-one conflict matchings]{Weight-one conflict matchings and recolouring\\
+in the Standard \texorpdfstring{$(2,2)$}{(2,2)}-Conjecture}
+\author{Yiyan Zhang}
+\date{November 26, 2026}
+\subjclass[2020]{05C78}
+\keywords{Edge weighting, neighbour-sum distinction, matching, bipartite graph, edge recolouring}
+
+\begin{document}
+\begin{abstract}
+The Standard $(2,2)$-Conjecture asks for an edge labelling with two colours and
+weights $1$ and $2$ that distinguishes the ends of every edge by their sums in
+its own colour. We prove that every finite simple graph has a labelling in
+which every blue edge distinguishes its ends and the red edges that fail to
+do so form a matching of weight-one edges. This answers a question of Baudon,
+Bensmail and Vayssieres. The proof uses a tree weighting with arbitrary
+nonnegative integer offsets on one side of the bipartition. For any such
+conflict matching, we also characterize when changing its edges alone can
+remove all conflicts. The criterion consists of two tests on vertex sums and
+a directed reachability test. The full conjecture remains open.
+\end{abstract}
+\maketitle
+
+\section{Introduction and main result}
+Let $G$ be a finite simple graph. Give each edge a colour, red or blue, and a
+weight in $\{1,2\}$. Write $E_R$ and $E_B$ for the two colour classes. The
+\emph{red sum} and \emph{blue sum} at $v$ are
+\[
+ R(v)=\sum_{\substack{e\in E_R\\e\ni v}}w(e),
+ \qquad B(v)=\sum_{\substack{e\in E_B\\e\ni v}}w(e).
+\]
+A red edge $uv$ is a \emph{conflict} if $R(u)=R(v)$. For a blue edge the
+corresponding equality is $B(u)=B(v)$. A labelling without conflicts is a
+\emph{standard $(2,2)$-labelling}. The Standard $(2,2)$-Conjecture of Baudon et al.~\cite{baudon19} asserts
+that every finite simple graph with no component isomorphic to $K_2$ or $K_3$
+admits such a labelling.
+
+Baudon, Bensmail and Vayssieres proved that one can avoid all blue conflicts
+and make the red conflicts form a forest. In their proof, each tree in this
+forest has diameter at most three \cite[Theorem~1.4]{bbv}. They asked whether
+the red edges within each red-sum class can be made to have maximum degree at
+most one \cite[p.~135]{bbv}. Each vertex lies in exactly one red-sum class,
+so this asks whether all red conflicts can form a matching.
+
+\begin{theorem}\label{thm:red-matching}
+Every finite simple graph admits a red-blue edge labelling with weights in
+$\{1,2\}$ in which every blue edge distinguishes its ends, the red conflicts
+form a matching, and every edge of that matching has weight~$1$.
+\end{theorem}
+
+The matching may be empty. On $K_2$ its single edge is necessarily a
+conflict. To prove the theorem we transfer temporary vertex weights to selected
+red edges so that conflicts on these edges cannot share an end. We then weight
+the remaining red forest, treating the contributions of the selected edges as
+offsets on one side of its bipartition. Proposition~\ref{prop:flip-criterion}
+determines whether all edges of the resulting conflict matching can be moved
+to the blue graph while every other label stays fixed.
+
+\input{sections/red_matching_en}
+
+\section{Verification and an open question}
+For each of the $994$ connected graphs on three to seven vertices, we ran the
+construction in a fixed order to obtain one labelling from
+Theorem~\ref{thm:red-matching}. Of these labellings, $625$ had no conflicts
+and a further $55$ could be repaired by changing only the conflict matching.
+For the remaining $314$, every repair of the fixed labelling requires a
+change outside the matching. Exhaustive enumeration of the two possible new
+blue weights on each matching edge gave $1{,}469$ assignments in total.
+For every assignment, a direct check of the edge sums agreed with the
+constraints in Proposition~\ref{prop:flip-criterion}. The graphs tested
+include $K_3$.
+
+All five numbered results have accompanying Lean~4 proofs.
+Lemma~\ref{lem:tree-load} and Propositions~\ref{prop:interior-gap}
+and~\ref{prop:flip-criterion} are formalized under their stated hypotheses.
+The formal proofs of Theorem~\ref{thm:red-matching} and
+Lemma~\ref{lem:active-blue} take one implication of the classification of
+Thomassen, Wu and Zhang as an explicit input: a connected bipartite graph
+without a proper $\{1,2\}$-edge weighting is an odd multi-cactus
+\cite[Theorem~5.1]{twz}. The unit-increment case of the Deng--Qiu total
+weighting theorem \cite{dq} used here is proved within the Lean development.
+The \href{https://github.com/Wenxin666-code/weight-one-conflict-matchings}{project
+repository} contains the correspondence between theorems and Lean
+declarations, the verification scripts and the record of the literature search.
+
+The remaining question concerns the choices in Section~\ref{sec:red-matching}.
+For every graph with no $K_2$ or $K_3$ component, can the independent sets,
+temporary vertex weights, attachment vertices and blue weights be chosen so
+that the resulting labelling satisfies all three conditions of
+Proposition~\ref{prop:flip-criterion}? An affirmative answer would prove the
+full conjecture. A conflict-free labelling already has an empty matching;
+the question is whether the construction itself can always produce a labelling
+that meets the criterion.
+
+\section*{Contribution statement}
+Yiyan Zhang initiated the project, chose the research problem and specified
+the verification requirements. OpenAI Codex contributed to developing the
+proofs, comparing the results with the literature, drafting the manuscript,
+implementing the Lean proofs and running the computational checks.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

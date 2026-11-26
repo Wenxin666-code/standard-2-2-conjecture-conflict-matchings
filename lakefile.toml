@@ -1,0 +1,6 @@
+name = "standard22"
+version = "0.1.0"
+defaultTargets = ["Formal22"]
+
+[[lean_lib]]
+name = "Formal22"

@@ -1,0 +1,13 @@
+/build/
+/.lake/
+__pycache__/
+*.pyc
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.log
+*.out
+*.xdv
+*.synctex.gz

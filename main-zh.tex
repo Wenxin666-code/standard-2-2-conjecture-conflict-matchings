@@ -1,0 +1,85 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=fandol,scheme=chinese]{ctexart}
+\usepackage[margin=27mm,top=25mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdfauthor={Yiyan Zhang},pdftitle={标准 (2,2) 猜想的轻权冲突匹配与整体重染},pdfsubject={数学研究工作稿}}
+\ctexset{section={format=\large\bfseries\raggedright,number=\arabic{section},name={,},aftername=\quad},
+subsection={format=\normalsize\bfseries\raggedright,aftername=\quad}}
+\newtheoremstyle{cnplain}{7pt}{7pt}{\normalfont}{}{\bfseries}{.}{.55em}{}
+\theoremstyle{cnplain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{proposition}[theorem]{命题}
+\renewcommand{\proofname}{证明}
+\newcommand{\bad}{\mathcal B}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\ind}{\mathbf 1}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{\bfseries 标准 \texorpdfstring{$(2,2)$}{(2,2)} 猜想的轻权冲突匹配与整体重染}
+\author{Yiyan Zhang}
+\date{\small 研究工作稿\qquad 2026 年 11 月 26 日}
+\begin{document}
+\maketitle
+\begin{abstract}
+标准 $(2,2)$ 猜想要求用两种颜色和权值 $1,2$ 给边赋标号，使每条边两端在该边颜色上的权和不同。
+对任意有限简单图，我们证明可令全部蓝边合格，而红色冲突边构成一组权均为 $1$ 的匹配。
+这回答了 Baudon、Bensmail 与 Vayssieres 关于红色等和层最大度的问题。
+证明使用单侧带任意非负整数偏移的树赋权，以及把 $0,1$ 临时点权转移到可选红接边的构造。
+对每个这样得到的标号，我们还给出只改变冲突边即可消去全部冲突的充要条件。
+该条件归结为两项顶点和检查和一次有向可达性检查。完整标准 $(2,2)$ 猜想仍然开放。
+\end{abstract}
+\noindent\textbf{关键词}\quad 边赋权；顶点和区分；冲突匹配；二分图；边重染\\
+\textbf{2020 数学主题分类}\quad 05C78
+
+\section{问题与主定理}
+设 $G$ 是有限简单图。每条边选红、蓝两色之一及 $1,2$ 两权之一。顶点 $v$ 的红和与蓝和分别为
+\[
+ R(v)=\sum_{e\ni v,\ e\text{ 为红边}}w(e),\qquad
+ B(v)=\sum_{e\ni v,\ e\text{ 为蓝边}}w(e).
+\]
+一条红边 $uv$ 称为冲突边，若 $R(u)=R(v)$；蓝边以 $B$ 定义。
+若没有冲突边，则称该标号为标准 $(2,2)$ 标号。猜想断言，除去有单边 $K_2$ 或三角形
+$K_3$ 连通分量的图，每张有限简单图都有标准标号 \cite{baudon19,bbv}。
+
+Baudon、Bensmail 与 Vayssieres 的定理~1.4 给出使蓝边全部合格的标号，并将红色冲突图限制为森林；
+其证明中的每棵树直径至多为 $3$。他们在第~135~页问，每个红色等和层内的红图能否具有最大度至多 $1$
+\cite{bbv}。每个顶点只在一个红和层内，因此该条件等价于所有红冲突边构成匹配。
+\begin{theorem}[轻权红冲突匹配]\label{thm:red-matching}
+每张有限简单图都有一种双色 $1,2$ 边赋权，使全部蓝边合格，全部红色冲突边构成匹配，
+且每条冲突边的权均为 $1$。
+\end{theorem}
+匹配允许为空。若图本身只是单边，冲突无法消去，定理仍然成立。
+证明先把顶点的临时权转移到可选的红色接边上，使这些接边上的冲突彼此不相邻。
+再对剩余的红色森林作单侧带偏移的赋权，处理接边给顶点权和带来的影响。
+命题~\ref{prop:flip-criterion} 给出判据，决定固定其余边后，能否将匹配的每条边成功移入蓝图。
+
+\input{sections/red_matching}
+
+\section{核验与开放问题}
+对三至七阶的全部 $994$ 张连通图，按固定顺序为每张图构造定理~\ref{thm:red-matching} 的一个标号。
+其中 $625$ 份起初无冲突，另有 $55$ 份可以仅通过重标冲突匹配完成修复。
+其余 $314$ 份不能在保持匹配以外的边不变时修复。逐一枚举这些匹配上的两种新蓝权，共得到
+$1469$ 次赋权检查，结果与命题~\ref{prop:flip-criterion} 对每一份赋权的边约束一致。
+这组计算包括 $K_3$；每张图只固定一个初始标号。
+
+本文五项编号结果均配有 Lean 4 证明。引理~\ref{lem:tree-load} 和命题~\ref{prop:interior-gap}、
+\ref{prop:flip-criterion} 在各自陈述的假设下独立核验。主定理~\ref{thm:red-matching} 和
+引理~\ref{lem:active-blue} 引用 Thomassen、Wu 与 Zhang 定理~5.1 中由无正确赋权推出
+奇多仙人掌结构的方向 \cite{twz}。使用的 Deng--Qiu 点边总赋权结论已在有限简单图与单位增量情形下
+由 Lean 验证 \cite{dq}。定理对应、可复算脚本和检索范围见
+\href{https://github.com/Wenxin666-code/weight-one-conflict-matchings/blob/main/FORMALIZATION.md}{仓库中的核验记录}。
+
+能否对任意没有 $K_2,K_3$ 分量的图，在第~\ref{sec:red-matching} 节所用的独立集、临时点权、接点及蓝边赋权的选择中，
+总找到一个同时通过命题~\ref{prop:flip-criterion} 三项检查的标号？
+肯定回答即可推出完整猜想。允许先取得无冲突的标号时匹配本来就为空，因此有意义的选择问题在于
+能否从上述构造保证获得这样的见证。
+
+\section*{贡献说明}
+Yiyan Zhang 发起项目、选定研究问题并提出核验要求。OpenAI Codex 参与证明构造、
+文献对照、写作、Lean 实现与计算核验。
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
