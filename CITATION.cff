@@ -5,7 +5,7 @@ title: "Lean proofs for Weight-one conflict matchings and recolouring in the Sta
 authors:
   - family-names: Zhang
     given-names: Yiyan
-version: 1.0.1
+version: 1.0.2
 date-released: "2026-11-26"
 repository-code: "https://github.com/Wenxin666-code/standard-2-2-conjecture-conflict-matchings"
 preferred-citation:
@@ -15,4 +15,4 @@ preferred-citation:
     - family-names: Zhang
       given-names: Yiyan
   year: 2026
-  url: "https://github.com/Wenxin666-code/standard-2-2-conjecture-conflict-matchings/releases/tag/v1.0.1"
+  url: "https://github.com/Wenxin666-code/standard-2-2-conjecture-conflict-matchings/releases/tag/v1.0.2"

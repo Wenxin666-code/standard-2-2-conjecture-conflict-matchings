@@ -21,9 +21,9 @@ Khatirinejad 等的推论~2.7 \cite{knnss} 及 Madarasi 的树赋权分类 \cite
 记 $\kappa_i=t$ 的重数为 $n_t$。若 $y$ 的父边权为 $b$，且 $k$ 条子边中
 恰有 $j$ 条取 $2$，则 $y$ 的总和为 $s=b+k+j$。常数为 $s-1$ 的子点必须取重边，
 为 $s-2$ 的必须取轻边，其他子点可自由填充。因此此状态可实现当且仅当
-\[
+\begin{equation}\label{eq:state}
  n_{s-1}\le j,\qquad n_{s-2}\le k-j. \tag{*}
-\]
+\end{equation}
 每条子边选定后，即可在各不交子树中实现归纳条件。
 
 当 $k\ge3$，对 $b=1,2$ 的全部 $2k+2$ 个状态计数。重数 $n_{k+i}=n>0$ 至多排除下面四个状态；
@@ -44,7 +44,7 @@ Khatirinejad 等的推论~2.7 \cite{knnss} 及 Madarasi 的树赋权分类 \cite
 故有至少三个可实现状态，其中两个对应相同的 $b$ 和不同的总和 $s$。
 
 当 $k=1$，只须取 $b\ne\kappa_1$，则两种子边权均可用，产生两个和。
-当 $k=2$，由 $(*)$ 得到下表。
+当 $k=2$，由式~\eqref{eq:state} 得到下表。
 \[
 \begin{array}{c|ccc}
  & j=0& j=1 &j=2\\\hline
@@ -145,6 +145,7 @@ $q(u)=\tau(u)-1$，$h(u)=q(u)+\sum_{e\in E(G[U]):e\ni u}\tau(e)$。
 \subsection{将剩余冲突限制在内部图}
 此处使用每个 $u$ 均有一条红接边的版本。具体地，在上面的证明中令 $q(u)=\tau(u)$，
 把每条 $ux(u)$ 染红并取权 $q(u)$。同样的活动邻点论证和引理~\ref{lem:active-blue} 仍保证所有蓝边正确。
+固定此时的分色与蓝边权。下面重新选择红边权。
 记 $D$ 为剩余的红色 $X,Y$ 间森林，将所有接边 $ux(u)$ 加入 $D$
 得到 $T$。加入的每个 $u$ 都是新叶，故 $T$ 仍是森林，其两部为 $X$ 与 $Y\cup U$。
 
